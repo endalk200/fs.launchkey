@@ -17,6 +17,10 @@ describe("sanitizeRedirect", () => {
     ["a javascript URL", "javascript:alert(1)"],
     ["a relative path", "home"],
     ["a tab-smuggled host", "/\t/evil.com"],
+    ["a dot segment that normalizes to //", "/a/..//evil.com"],
+    ["a single dot segment that normalizes to //", "/.//evil.com"],
+    ["an encoded dot segment that normalizes to //", "/a/%2e%2e//evil.com"],
+    ["a backslash after a dot segment that normalizes to //", "/a/../\\evil.com"],
     ["a non-string", 42],
   ])("rejects %s", (_, value) => {
     expect(sanitizeRedirect(value)).toBeUndefined();
