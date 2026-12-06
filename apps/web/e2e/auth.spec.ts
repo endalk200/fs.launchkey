@@ -93,3 +93,10 @@ test("rejects RPC calls from another origin", async ({ page, user }) => {
   });
   expect(response.status()).toBe(403);
 });
+
+test("ignores a redirect whose dot segments collapse to another host", async ({ page, user }) => {
+  await signUp(page, user);
+
+  await page.goto("/sign-in?redirect=%2Fa%2F..%2F%2Fexample.org");
+  await expect(page).toHaveURL("/home");
+});

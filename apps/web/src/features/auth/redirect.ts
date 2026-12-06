@@ -13,6 +13,9 @@ export const sanitizeRedirect = (value: unknown): string | undefined => {
   // `//evil.com`, `/\evil.com`, and embedded tabs or newlines.
   const url = URL.parse(value, PLACEHOLDER_ORIGIN);
   if (url === null || url.origin !== PLACEHOLDER_ORIGIN) return undefined;
+  // Dot segments can collapse into `//host` (`/a/..//evil.com`), which a
+  // browser reads as another origin.
+  if (url.pathname.startsWith("//")) return undefined;
   return `${url.pathname}${url.search}${url.hash}`;
 };
 
