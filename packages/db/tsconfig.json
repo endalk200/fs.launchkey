@@ -1,0 +1,7 @@
+{
+  "extends": "@launchkey/tsconfig/base.json",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
+  "include": ["src", "scripts", "*.config.ts"]
+}

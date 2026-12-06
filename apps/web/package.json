@@ -1,0 +1,48 @@
+{
+  "name": "@launchkey/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../../.env --bun vite dev",
+    "build": "vite build",
+    "start": "bun --env-file=../../.env .output/server/index.mjs",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@effect/atom-react": "catalog:",
+    "@launchkey/api": "workspace:*",
+    "@launchkey/auth": "workspace:*",
+    "@launchkey/db": "workspace:*",
+    "@launchkey/ui": "workspace:*",
+    "@tanstack/react-form": "1.33.6",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "better-auth": "catalog:",
+    "effect": "catalog:",
+    "lucide-react": "1.88.0",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@launchkey/tsconfig": "workspace:*",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "6.3.1",
+    "happy-dom": "21.0.4",
+    "nitro": "3.0.261103-rc",
+    "tailwindcss": "4.3.5",
+    "typescript": "catalog:",
+    "vite": "8.4.1",
+    "vitest": "catalog:"
+  }
+}
