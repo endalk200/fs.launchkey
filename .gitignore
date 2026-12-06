@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+.output
+.nitro
+.tanstack
+.vinxi
+
+# Tooling caches
+.turbo
+*.tsbuildinfo
+.vite
+
+# Test output
+coverage
+playwright-report
+test-results
+blob-report
+e2e/.auth
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+*.local

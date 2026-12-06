@@ -1,0 +1,33 @@
+{
+  "name": "@launchkey/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun --env-file=../../.env scripts/migrate.ts",
+    "db:studio": "bun --env-file=../../.env --bun drizzle-kit studio",
+    "typecheck": "tsc",
+    "test:integration": "vitest run"
+  },
+  "dependencies": {
+    "@effect/sql-pg": "catalog:",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-bun": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@launchkey/tsconfig": "workspace:*",
+    "@testcontainers/postgresql": "catalog:",
+    "@types/bun": "catalog:",
+    "drizzle-kit": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

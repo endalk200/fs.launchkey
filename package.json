@@ -1,0 +1,62 @@
+{
+  "name": "launchkey",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@effect/atom-react": "4.2.1",
+      "@effect/platform-bun": "4.2.1",
+      "@effect/sql-pg": "4.2.1",
+      "@effect/vitest": "4.2.1",
+      "@testcontainers/postgresql": "12.2.2",
+      "@types/bun": "1.4.5",
+      "@types/pg": "8.23.1",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "better-auth": "1.7.29",
+      "drizzle-kit": "1.0.0-rc.6",
+      "drizzle-orm": "1.0.0-rc.6",
+      "effect": "4.2.1",
+      "pg": "8.23.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "typescript": "7.0.2",
+      "vitest": "5.1.2"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-tsgo patch --oxlint",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "typecheck": "turbo run typecheck",
+    "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",
+    "lint:fix": "oxlint --type-aware --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "check": "bun run format:check && bun run lint && turbo run typecheck test"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.74.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "turbo": "2.11.14",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "packageManager": "bun@1.4.4"
+}

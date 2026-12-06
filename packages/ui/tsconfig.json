@@ -1,0 +1,9 @@
+{
+  "extends": "@launchkey/tsconfig/react.json",
+  "compilerOptions": {
+    "paths": {
+      "@launchkey/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
